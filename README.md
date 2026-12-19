@@ -1,5 +1,7 @@
 # QuickScan ⚡
-> **Price Scanner for Quick Commerce**: Real-time price, speed, and basket comparison across **Blinkit**, **Zepto**, **Swiggy Instamart**, and **BigBasket BB Now**.
+> **Price Scanner for Quick Commerce**: Simulated pricing data, ETA, and basket comparison across **Blinkit**, **Zepto**, **Swiggy Instamart**, and **BigBasket BB Now**.
+
+> **Data Note:** Platform adapters in `server/adapters/` use a curated catalog with deterministic simulated pricing and ETA variance by location rather than live scraped or official third-party store APIs.
 
 ---
 
@@ -7,7 +9,7 @@
 
 QuickScan is an intelligent price comparison engine for 10-minute grocery and essentials delivery apps. 
 Similar to how a flight price scanner finds the cheapest flight across airlines and redirects you to book, **QuickScan**:
-1. Compares live prices across **Blinkit**, **Zepto**, **Swiggy Instamart**, and **BB Now**.
+1. Compares **simulated pricing data** across **Blinkit**, **Zepto**, **Swiggy Instamart**, and **BB Now**.
 2. Accounts for **Dark-Store Location & Pincodes** (Bengaluru, Mumbai, Delhi, Hyderabad, Pune).
 3. Compares **Delivery ETAs** (e.g. Zepto 9 mins vs Blinkit 12 mins).
 4. **Smart Multi-Item Basket Comparison**: Calculates the exact total checkout cost (Groceries + Delivery Fee + Platform/Handling charges) for an entire grocery cart, highlighting the overall cheapest platform.
@@ -75,10 +77,10 @@ Open your browser at `http://localhost:5173`.
 ### 1. Location Selector
 Quick-commerce inventory and pricing depend on local dark stores. Users can select from major hubs (Koramangala, Indiranagar, Andheri, Bandra, South Extension, Connaught Place, Hitec City, Kothrud) or search by pincode.
 
-### 2. Real-Time 4-Store Comparison Grid
+### 2. 4-Store Comparison Grid (Simulated Pricing Data)
 Every product card shows:
 - Lowest price highlight badge
-- Side-by-side prices across Blinkit, Zepto, Instamart, and BB Now
+- Side-by-side simulated prices across Blinkit, Zepto, Instamart, and BB Now
 - Delivery ETA for each app
 - Direct "Order on [Store]" deep link button
 
@@ -89,3 +91,17 @@ Add items (e.g., 2x Amul Milk, 1x Eggs, 2x Coke Zero) to the Smart Basket:
 - Adds platform handling fee
 - Highlights the winning store with a banner ("🏆 Zepto is ₹23 cheaper!")
 - 1-click checkout button
+
+---
+
+## 📁 Repository Structure
+
+```text
+quickscan/
+├── client/      # React 18 + Vite + Tailwind CSS web frontend
+├── server/      # Node.js + Express comparison API (simulated pricing adapters)
+└── extension/   # Optional prototype Chrome Extension (Manifest V3) — local cart-sync demo
+```
+
+### About `extension/` (Optional Prototype)
+The `extension/` directory contains an experimental, unpacked **Manifest V3 Chrome Extension** prototype that demonstrates cross-origin cart-sync bridging between the local QuickScan web app (`localhost`) and store pages. It is optional for running the web app and is not published to the Chrome Web Store. See [`extension/README.md`](extension/README.md) for details.

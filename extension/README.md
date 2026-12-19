@@ -1,4 +1,6 @@
-# QuickScan Cart Sync Chrome Extension ⚡
+# QuickScan Cart Sync Chrome Extension (Optional Prototype) ⚡
+
+> **Status:** Experimental local prototype (Manifest V3, unpacked developer build only — not published to the Chrome Web Store). Optional for running the QuickScan web app.
 
 ## Why is this extension needed?
 Web browsers enforce a strict security rule called the **Same-Origin Policy (SOP)**. 
@@ -14,10 +16,7 @@ Just like **Honey**, **BuyHatke**, and **CashKaro**, the correct and industry-st
 2. Go to URL: `chrome://extensions`
 3. Toggle ON **"Developer mode"** in the top-right corner.
 4. Click **"Load unpacked"** in the top-left corner.
-5. Select the folder:
-   ```
-   C:\Users\vyasa\.gemini\antigravity\projects\quickscan\extension
-   ```
+5. Select the `extension/` folder inside your cloned `quickscan` repository.
 6. **Done!** QuickScan will now automatically show **"Extension Active ✓"** in the web app.
 
 ---
