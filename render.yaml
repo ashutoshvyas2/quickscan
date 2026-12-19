@@ -3,7 +3,7 @@ services:
     name: quickscan
     runtime: node
     plan: free
-    buildCommand: npm --prefix client install && npm --prefix client run build && npm --prefix server install
+    buildCommand: npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server install --omit=dev
     startCommand: node server/server.js
     healthCheckPath: /api/health
     envVars:
