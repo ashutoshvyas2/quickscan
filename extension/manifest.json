@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "QuickScan Cart Sync Assistant",
+  "version": "1.0.0",
+  "description": "Automatically synchronizes your QuickScan grocery basket into Blinkit, Zepto, Swiggy Instamart, and BB Now carts.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.blinkit.com/*",
+    "*://*.zeptonow.com/*",
+    "*://*.swiggy.com/*",
+    "*://*.bigbasket.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://*.blinkit.com/*",
+        "*://*.zeptonow.com/*",
+        "*://*.swiggy.com/*",
+        "*://*.bigbasket.com/*"
+      ],
+      "js": ["injector.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QuickScan Cart Sync"
+  }
+}
