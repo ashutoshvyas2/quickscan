@@ -1,4 +1,4 @@
-// Bridge script running on QuickScan web app (localhost)
+// Bridge script running on QuickScan web app (Render & localhost)
 console.log('⚡ QuickScan Chrome Extension Bridge Active');
 
 // Announce presence to the web page

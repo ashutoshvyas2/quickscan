@@ -8,6 +8,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   document.getElementById('open-quickscan-btn').addEventListener('click', () => {
-    chrome.tabs.create({ url: 'http://localhost:5173' });
+    chrome.tabs.create({ url: 'https://quickscan-o580.onrender.com/' });
   });
 });
