@@ -99,9 +99,5 @@ Add items (e.g., 2x Amul Milk, 1x Eggs, 2x Coke Zero) to the Smart Basket:
 ```text
 quickscan/
 ├── client/      # React 18 + Vite + Tailwind CSS web frontend
-├── server/      # Node.js + Express comparison API (simulated pricing adapters)
-└── extension/   # Optional prototype Chrome Extension (Manifest V3) — local cart-sync demo
+└── server/      # Node.js + Express comparison API (simulated pricing adapters)
 ```
-
-### About `extension/` (Optional Prototype)
-The `extension/` directory contains an experimental, unpacked **Manifest V3 Chrome Extension** prototype that demonstrates cross-origin cart-sync bridging between the local QuickScan web app (`localhost`) and store pages. It is optional for running the web app and is not published to the Chrome Web Store. See [`extension/README.md`](extension/README.md) for details.
